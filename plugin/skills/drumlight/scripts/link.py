@@ -9,9 +9,10 @@ ONE_OF = {
     "pace": ["Calm", "Steady", "Quick"],
     "narr": ["", "af_heart", "am_michael", "bf_emma", "bm_george", "own"],
     "music": ["", "soft", "bouncy", "own"],
+    "who": ["", "Nell", "Otis", "June", "Sol", "Wren", "Tin"],
 }
 SCENES = ["", "big", "list", "split"]
-USUAL = {"look": "Lantern", "pace": "Steady", "narr": "", "music": "", "caption": ""}
+USUAL = {"look": "Lantern", "pace": "Steady", "narr": "", "music": "", "who": "", "caption": ""}
 
 # Counted as a browser counts, so an emoji is two.
 size = lambda text: len(text.encode("utf-16-le")) // 2
@@ -49,7 +50,7 @@ for n, given in enumerate(clips, 1):
             wrong.append(f"Clip {n}: line {i + 1} is before and after, so it needs a / between them.")
     if "day" in clip and clip["day"] not in DAYS:
         wrong.append(f"Clip {n}: day is one of: {', '.join(DAYS)}.")
-    ready.append({k: clip[k] for k in ("script", "look", "pace", "narr", "music", "caption", "scenes", "day") if clip.get(k) not in (None, [])})
+    ready.append({k: clip[k] for k in ("script", "look", "pace", "narr", "music", "who", "caption", "scenes", "day") if clip.get(k) not in (None, [])})
 days = [c["day"] for c in ready if "day" in c]
 if len(set(days)) != len(days):
     wrong.append("Two clips have the same day. The planner holds one a day.")

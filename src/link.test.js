@@ -28,7 +28,7 @@ test("links carry the clips whole, the same from Node and Python", () => {
   const [clip, , week] = outs[0].stdout.match(/https:\S+/g);
   assert.match(clip, /#clip=[\w%.~-]+$/);
   assert.deepEqual(JSON.parse(decodeURIComponent(clip.split("#clip=")[1])), {
-    script: "Pâine caldă la 7\n50% off (today) 'only' & #1! 🥖", look: "Lantern", pace: "Steady", narr: "", music: "", caption: "Hai!",
+    script: "Pâine caldă la 7\n50% off (today) 'only' & #1! 🥖", look: "Lantern", pace: "Steady", narr: "", music: "", who: "", caption: "Hai!",
   });
   assert.deepEqual(JSON.parse(decodeURIComponent(week.split("#week=")[1])).map((c) => [c.day, c.scenes]), [["Monday", undefined], ["Friday", ["big"]]]);
 });
@@ -41,6 +41,7 @@ test("mistakes are named and give no link", () => {
       [[{ script: "a\n".repeat(11) }], /11 lines/],
       [[{ script: "🥖".repeat(351) }], /702 characters/],
       [[{ script: "a", look: "Neon" }], /look is one of/],
+      [[{ script: "a", who: "Bob" }], /who is one of/],
       [[{ script: "a", scenes: ["", ""] }], /for each line/],
       [[{ script: "a", scenes: ["huge"] }], /for each line/],
       [[{ script: "a, ", scenes: ["list"] }], /needs commas/],

@@ -1,7 +1,7 @@
 {
   "name": "drumlight",
   "description": "Writes short video scripts for your business and opens them in Drumlight",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "IacobVali", "url": "https://github.com/IacobVali" },
   "homepage": "https://drumlight.iacobvali.workers.dev",
   "license": "GPL-3.0"

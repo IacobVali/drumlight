@@ -8,9 +8,10 @@ const ONE_OF = {
   pace: ["Calm", "Steady", "Quick"],
   narr: ["", "af_heart", "am_michael", "bf_emma", "bm_george", "own"],
   music: ["", "soft", "bouncy", "own"],
+  who: ["", "Nell", "Otis", "June", "Sol", "Wren", "Tin"],
 };
 const SCENES = ["", "big", "list", "split"];
-const USUAL = { look: "Lantern", pace: "Steady", narr: "", music: "", caption: "" };
+const USUAL = { look: "Lantern", pace: "Steady", narr: "", music: "", who: "", caption: "" };
 
 const stop = (why) => { console.error(why); process.exit(1); };
 let clips;
@@ -44,8 +45,8 @@ const ready = clips.map((given, i) => {
     });
   }
   if (clip.day !== undefined && !DAYS.includes(clip.day)) say(`day is one of: ${DAYS.join(", ")}.`);
-  const { script, look, pace, narr, music, caption, day } = clip;
-  return { script, look, pace, narr, music, caption, ...(scenes.length ? { scenes } : {}), ...(day ? { day } : {}) };
+  const { script, look, pace, narr, music, who, caption, day } = clip;
+  return { script, look, pace, narr, music, who, caption, ...(scenes.length ? { scenes } : {}), ...(day ? { day } : {}) };
 });
 const days = ready.map((c) => c.day).filter(Boolean);
 if (new Set(days).size !== days.length) wrong.push("Two clips have the same day. The planner holds one a day.");

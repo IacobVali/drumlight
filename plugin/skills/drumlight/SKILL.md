@@ -41,9 +41,12 @@ Show the script and caption, and wait for a yes or changes before you make a lin
 | `pace` | `Calm`, `Steady`, `Quick` |
 | `narr` | `""` none · `af_heart` American woman · `am_michael` American man · `bf_emma` British woman · `bm_george` British man · `own` their own recording |
 | `music` | `""` none · `soft` · `bouncy` · `own` their own file |
+| `who` | A drawn presenter whose mouth follows the voice: `""` nobody · `Nell`, `Otis`, `June`, `Sol` people · `Wren` a bird · `Tin` a robot |
 | `scenes` | One style for each line, in order: `""` plain words · `big` first word huge, for a price or number · `list` things between commas, shown one by one · `split` before and after, with a `/` between them |
 
 Use a scene style where the line calls for it, usually on one or two lines of a clip.
+
+A presenter needs a voice, so set `narr` too. Keep one presenter for all of a business's clips, so viewers come to know them. A presenter takes the lower part of the picture, so keep lines short.
 
 The built-in voices speak only English. For any other language use `own`, and tell them to press Record in the studio, or use no voice.
 
@@ -56,7 +59,7 @@ node scripts/link.mjs clips.json
 ```
 
 ```json
-{ "clips": [ { "day": "Tuesday", "script": "First line\nSecond line", "look": "Ledger", "pace": "Steady", "narr": "af_heart", "music": "soft", "scenes": ["", "big"], "caption": "The caption" } ] }
+{ "clips": [ { "day": "Tuesday", "script": "First line\nSecond line", "look": "Ledger", "pace": "Steady", "narr": "af_heart", "music": "soft", "who": "June", "scenes": ["", "big"], "caption": "The caption" } ] }
 ```
 
 `day` is only for a plan. It prints a link for each clip and, if they have days, one that puts them all on the week planner. If it reports a mistake, fix the clip and run it again; never build or edit a link by hand. If Node is missing, `python3 scripts/link.py clips.json` does the same.
