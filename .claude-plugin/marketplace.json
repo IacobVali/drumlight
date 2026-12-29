@@ -1,0 +1,8 @@
+{
+  "name": "drumlight",
+  "description": "The Claude skill for Drumlight, a free page that turns a short script into a vertical video",
+  "owner": { "name": "IacobVali" },
+  "plugins": [
+    { "name": "drumlight", "source": "./plugin", "description": "Writes short video scripts for your business and opens them in Drumlight" }
+  ]
+}

@@ -94,7 +94,7 @@ We close when the shelf is empty</textarea>
 
 <section id="how" class="band paper"><div class="in"><h2>Four looks for the same words</h2><p>These frames use your script. Choose one to open it in the studio.</p><div id="strip"></div></div></section>
 
-<section id="plan" class="band paper" style="padding-top:0"><div class="in"><h2>Plan a week of clips</h2><p>Add the clip in your studio to a day, and open it again when you want to change or save it. Drumlight does not post for you. The plan stays in this browser.</p><div id="week"></div><p class="small" id="said" role="status"></p></div></section>
+<section id="plan" class="band paper" style="padding-top:0"><div class="in"><h2>Plan a week of clips</h2><p>Add the clip in your studio to a day, and open it again when you want to change or save it. Drumlight does not post for you. The plan stays in this browser.</p><div id="offer" class="row" hidden style="margin-top:16px"><b id="offered" style="font-weight:600"></b><button id="take" class="fill">Add them</button><button id="leave">No thanks</button></div><div id="week"></div><p class="small" id="said" role="status"></p></div></section>
 
 <section id="free" class="band"><div class="in"><h2>Free for people, one cent for bots</h2><div class="plans">
 <div><h3>GitHub sponsors</h3><p>Anyone can sponsor the person who makes Drumlight. Sponsoring adds no features, since every look and every save is already free.</p><p><a class="btn fill" href="https://github.com/sponsors/IacobVali">Sponsor on GitHub</a></p></div>
@@ -102,6 +102,7 @@ We close when the shelf is empty</textarea>
 
 <section id="faq" class="band paper"><div class="in"><h2>Questions</h2><div style="margin-top:24px">
 <details open><summary>What is the drum at the top?</summary><p>A zoetrope, a toy from the 1830s. You look through the slits while it turns, and the drawings inside seem to move.</p></details>
+<details><summary>Can Claude write the scripts?</summary><p>Yes, with the free Drumlight skill, on the Claude plan you already have. It asks about your business, writes the clips and gives you links that open them here. To add it to Claude Code, run:</p><pre><code>claude plugin install drumlight --marketplace IacobVali/drumlight</code></pre></details>
 <details><summary>Where do my words go?</summary><p>Nowhere. The clip is drawn, spoken and saved on your device, and the week plan is kept in your browser. Picking a voice downloads it to your device, and your script never leaves it.</p></details>
 <details><summary>Can the narrator speak other languages?</summary><p>The built-in voices speak English. For any other language, record yourself or choose an audio file, and the scenes stretch to fit it.</p></details>
 <details><summary>What file do I get?</summary><p>A 1080 by 1920 MP4 with sound, and a PNG cover if you want one.</p></details></div></div></section>
@@ -195,7 +196,7 @@ const speak=(text,name)=>new Promise((ok,no)=>{if(!speaker){speaker=new Worker('
   speaker.onmessage=({data:m})=>{if(m.loaded){$('sound').textContent=`Getting the voice, ${Math.round(m.loaded/1e6)} of about 92 MB`;return}const a=asks.get(m.id);asks.delete(m.id);if(!a)return;if(m.error)a.no(Error(m.error));else{const b=new AudioBuffer({length:m.audio.length,sampleRate:m.rate,numberOfChannels:1});b.copyToChannel(m.audio,0);a.ok(b)}};
   speaker.onerror=()=>{speaker=null;asks.forEach(a=>a.no(Error('The voice could not start')));asks.clear()}}
  const id=++askId;asks.set(id,{ok,no});speaker.postMessage({id,text,name})});
-let job=0;
+let job=0,wait;const voiced=()=>!narr||narr==='own'||lines().every(said);
 const narrate=async()=>{const mine=++job;if(!narr||narr==='own')return true;const who=narr,todo=[...new Set(lines())].filter(l=>!spoken.has(who+'|'+l));
  try{for(let i=0;i<todo.length;i++){$('sound').textContent=`Reading line ${i+1} of ${todo.length}`;const b=await speak(todo[i],who);spoken.set(who+'|'+todo[i],b);if(mine!==job)return false}}
  catch(e){if(mine===job)$('sound').textContent='The voice did not load. Check your connection and pick it again.';return false}
@@ -210,19 +211,25 @@ $('strip').innerHTML=Object.keys(LOOKS).map(k=>`<button data-k="${k}"><canvas wi
 const strip=()=>{const l=lines();[...$('strip').children].forEach((b,n)=>{const i=n%l.length;LOOKS[b.dataset.k](l[i],i,1.6,1.6,l.length);b.firstChild.getContext('2d').drawImage(cv,0,0,270,480)});frame()};
 $('strip').onclick=e=>{const b=e.target.closest('button');if(b&&!rec){$('looks-'+b.dataset.k).click();$('studio').scrollIntoView()}};
 
+/* Clips from the planner or from a link. Links can come from anyone, so everything in them is checked. */
+const has=(id,v)=>[...$(id).options].some(o=>o.value===v),text=(v,n)=>typeof v==='string'&&v.length<=n;
+const sound=x=>x&&typeof x==='object'&&text(x.script,700)&&x.script.trim()&&Object.hasOwn(LOOKS,x.look)&&Object.hasOwn(PACE,x.pace)?{script:x.script,look:x.look,pace:x.pace,narr:has('narr',x.narr)?x.narr:'',music:has('music',x.music)?x.music:'',...(text(x.caption,2200)&&x.caption?{caption:x.caption}:{})}:null;
+const open=w=>{if(rec)return;job++;clearTimeout(wait);$('script').value=w.script;$('narr').value=narr=w.narr;$('music').value=music=w.music;$('ownrow').hidden=narr!=='own';$('musicrow').hidden=music!=='own';capped=!!w.caption;if(capped)$('caption').value=w.caption;
+ $('looks-'+w.look).click();$('paces-'+w.pace).click();pos=still?1.5:0;$('sound').textContent=narr==='own'&&!ownVoice?'Record yourself reading the lines, or choose a file':narr&&narr!=='own'&&!voiced()?'Press Play to get the voice. The first time it is a 92 MB download.':'';note()};
+
 /* Planner, kept in this browser */
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];let week=Array(7).fill(null);
-try{const w=JSON.parse(localStorage.getItem('drumlight-week'));if(Array.isArray(w))week=DAYS.map((_,i)=>{const x=w[i];return x&&typeof x.script==='string'&&Object.hasOwn(LOOKS,x.look)&&Object.hasOwn(PACE,x.pace)?x:null})}catch{}
+try{const w=JSON.parse(localStorage.getItem('drumlight-week'));if(Array.isArray(w))week=DAYS.map((_,i)=>{const x=w[i];return sound(x)})}catch{}
 const days=()=>$('week').replaceChildren(...DAYS.map((n,i)=>{const o=document.createElement('div'),x=document.createElement('b'),y=document.createElement('span'),w=week[i];x.textContent=n;o.append(x,y);
  const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',`${t}, ${n}`);b.onclick=()=>{if(!rec)f()};o.append(b)};
  const put=(v,say)=>{week[i]=v;let kept=true;try{localStorage.setItem('drumlight-week',JSON.stringify(week))}catch{kept=false}days();$('said').textContent=say+(kept?'':'. This browser will not keep the plan after you close the page');$('week').children[i].querySelector('button').focus()};
  if(w){o.className='on';y.textContent=w.script.trim().split('\n')[0];
-  add('Open',()=>{$('narr').value=[...$('narr').options].some(o=>o.value===w.narr)?w.narr:'';$('music').value=[...$('music').options].some(o=>o.value===w.music)?w.music:'';capped=typeof w.caption==='string';if(capped)$('caption').value=w.caption;$('script').value=w.script;$('looks-'+w.look).click();$('paces-'+w.pace).click();$('music').dispatchEvent(new Event('change'));$('narr').dispatchEvent(new Event('change'));$('studio').scrollIntoView()});add('Clear',()=>put(null,n+' is empty'))}
+  add('Open',()=>{open(w);$('studio').scrollIntoView()});add('Clear',()=>put(null,n+' is empty'))}
  else add('Add clip',()=>put({script:lines().join('\n'),look,pace,narr,music,...(capped?{caption:$('caption').value}:{})},'Clip added to '+n));return o}));
 
 pick('looks',LOOKS,()=>look,v=>look=v);pick('paces',PACE,()=>pace,v=>pace=v);
-let wait;$('script').oninput=()=>{note();clearTimeout(wait);if(narr&&narr!=='own')wait=setTimeout(narrate,1200)};
-$('play').onclick=()=>{wake();if(!playing&&pos>=total()-.05)pos=0;setPlay(!playing)};
+$('script').oninput=()=>{note();clearTimeout(wait);if(narr&&narr!=='own')wait=setTimeout(narrate,1200)};
+$('play').onclick=async()=>{wake();if(playing)return setPlay(false);if(!voiced()){$('play').disabled=true;await narrate();$('play').disabled=!!rec}if(rec)return;if(pos>=total()-.05)pos=0;setPlay(true)};
 $('narr').onchange=e=>{wake();narr=e.target.value;$('ownrow').hidden=narr!=='own';$('sound').textContent=narr==='own'&&!ownVoice?'Record yourself reading the lines, or choose a file':'';note();narrate()};
 $('music').onchange=e=>{wake();music=e.target.value;$('musicrow').hidden=music!=='own';note()};
 $('ownfile').onchange=async e=>{const f=e.target.files[0],b=f&&await decode(f);if(b){ownVoice=b;pos=0;note();$('sound').textContent='Recording added, '+b.duration.toFixed(1)+' seconds'}};
@@ -252,8 +259,15 @@ let last=0;const tick=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;
  if(!still&&drag===null){if(Math.abs(vel)>.01){vel*=Math.exp(-dt*.35);ang+=vel*dt;drum()}}
  if(playing){pos+=dt;if(pos>=total()){pos=0;hush();hear()}frame()}
  requestAnimationFrame(tick)};
+const arrive=()=>{const m=location.hash.match(/^#(clip|week)=(.+)$/s);if(!m)return;let x;try{x=JSON.parse(decodeURIComponent(m[2]))}catch{}
+ history.replaceState(null,'',m[1]==='clip'?'#studio':'#plan');
+ if(m[1]==='clip'){const w=sound(x);if(w){setPlay(false);open(w);pos=1.5;frame()}else $('sound').textContent='That link is damaged, so no clip was opened';$('studio').scrollIntoView();return}
+ const plan=(Array.isArray(x)?x:[]).map(y=>[DAYS.indexOf(y?.day),sound(y)]).filter(([d,w])=>d>=0&&w);$('plan').scrollIntoView();if(!plan.length){$('said').textContent='That link is damaged, so no clips were added';return}
+ const over=plan.filter(([d])=>week[d]).length;$('offered').textContent=`This link has ${plan.length} ${plan.length===1?'clip':'clips'} for your week.${over?` ${over===1?'One day you have':over+' days you have'} filled will be replaced.`:''}`;$('offer').hidden=false;$('take').focus();
+ $('take').onclick=()=>{plan.forEach(([d,w])=>week[d]=w);let kept=true;try{localStorage.setItem('drumlight-week',JSON.stringify(week))}catch{kept=false}days();$('offer').hidden=true;$('said').textContent='Clips added. Press Open on a day to watch one'+(kept?'':'. This browser will not keep the plan after you close the page')};$('leave').onclick=()=>{$('offer').hidden=true}};
+addEventListener('hashchange',arrive);
 if(still){pos=1.5;setPlay(false)}
-const ro=new ResizeObserver(drum);ro.observe(dc);days();note();
+const ro=new ResizeObserver(drum);ro.observe(dc);days();note();arrive();
 document.fonts?.load('40px Caprasimo').then(note);requestAnimationFrame(tick);
 }
 </script>

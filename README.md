@@ -6,6 +6,16 @@ Type up to ten lines, pick one of four looks, a narrator and music, and save a v
 
 It is free, with no account. Clips are drawn, spoken and saved on your device, so your words are not sent anywhere. The built-in voices speak English; for other languages, record yourself or use an audio file.
 
+## Let Claude write the scripts
+
+The Drumlight skill asks about your business, writes the clips or a week of them, and gives you links that open them in the studio. It uses the Claude plan you already have. In Claude Code:
+
+```
+/plugin install drumlight --marketplace IacobVali/drumlight
+```
+
+Then ask for "a Drumlight clip about our opening hours". What is in a link stays in your browser: it comes after the `#`, which browsers don't send to the site.
+
 ## Who pays
 
 - **Sponsors**, through [GitHub Sponsors](https://github.com/sponsors/IacobVali). Sponsoring adds no features, since everything is already free.
