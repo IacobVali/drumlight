@@ -1,10 +1,10 @@
 # Drumlight
 
-Type up to six lines, pick one of four looks, and save a vertical video with one scene per line.
+Type up to ten lines, pick one of four looks, a narrator and music, and save a vertical MP4 with one scene per line. It also makes the cover and a starting caption.
 
 **Use it: https://drumlight.iacobvali.workers.dev**
 
-It is free, with no account. Clips are drawn and recorded in your browser, so your words are not sent anywhere. The videos have no sound.
+It is free, with no account. Clips are drawn, spoken and saved on your device, so your words are not sent anywhere. The built-in voices speak English; for other languages, record yourself or use an audio file.
 
 ## Who pays
 
@@ -38,6 +38,11 @@ npm run dev
 ```
 
 Before `npm run deploy`, change `PAY_TO` in `wrangler.jsonc` to your own public wallet address, or bots will pay the author.
+
+## Made with
+
+- [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) and [kokoro-js](https://www.npmjs.com/package/kokoro-js) for the voices (Apache-2.0)
+- [Mediabunny](https://mediabunny.dev) for the MP4 files (MPL-2.0)
 
 ## License
 
