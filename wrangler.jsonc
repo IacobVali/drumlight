@@ -11,6 +11,6 @@
     // What a bot pays for the page, or for one clip.
     "PRICE": "$0.01",
     // The public address that gets the money. Never a private key.
-    "PAY_TO": "0xD6D46AE432C443A75898503a6383C5Da1710396C"
+    "PAY_TO": "0x8AcA2C83Dde18Db5B54aCD4434763AF49088B556"
   }
 }
