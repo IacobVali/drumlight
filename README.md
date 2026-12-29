@@ -34,8 +34,11 @@ It is a Cloudflare Worker. The page is `public/index.html`, and the Worker is in
 ```
 npm install
 npm test
+npm run voice
 npm run dev
 ```
+
+`npm run voice` fetches the narrator's files, about 94 MB, into `public/voice/`.
 
 Before `npm run deploy`, change `PAY_TO` in `wrangler.jsonc` to your own public wallet address, or bots will pay the author.
 
