@@ -59,6 +59,10 @@ pre{overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(-
 details{border-top:2px solid var(--ink);padding:4px 0}
 summary{cursor:pointer;font-weight:600;padding:16px 0;font-size:18px}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+#more{border:0;padding:0}#more summary{font-size:16px;padding:12px 0}
+#scenes>div{display:grid;grid-template-columns:minmax(0,1fr) 170px 144px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #fffaf033}#scenes span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#scenes button{padding:8px 12px;font-size:15px}
+.dye{display:flex;align-items:center;gap:8px;margin:0 12px 0 0}.dye input{width:44px;height:44px;padding:2px;border:0;border-radius:10px;background:var(--paper);cursor:pointer}
+@media(max-width:560px){#scenes>div{grid-template-columns:minmax(0,1fr) 144px}#scenes span{grid-column:1/-1}}
 @media(max-width:760px){#hero .in,#studio .in,.plans{grid-template-columns:minmax(0,1fr)}#week{grid-template-columns:minmax(0,1fr)}#week>div{min-height:0}#strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -78,7 +82,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-
 Rye comes out at six
 Buns at seven, still hot
 We close when the shelf is empty</textarea>
+<details id="more"><summary>Scene styles and pictures</summary><div id="scenes"></div></details>
 <label id="lookl">Look</label><div class="row" id="looks" role="group" aria-labelledby="lookl"></div>
+<div id="brand"><label for="cols">Colours</label><select id="cols"><option value="">The look's own</option><option value="own">My own</option></select>
+<div id="colrow" class="row" hidden style="margin-top:8px"><label class="dye"><input id="cbg" type="color" value="#12343b">Background</label><label class="dye"><input id="cacc" type="color" value="#e1b382">Shapes</label><label class="dye"><input id="ctxt" type="color" value="#ffffff">Words</label></div>
+<div class="row" style="margin-top:12px"><label class="btn" id="logol" for="logofile">Add logo</label><input id="logofile" class="file" type="file" accept="image/*"><button id="nologo" hidden>Remove logo</button></div></div>
+<p id="looked" class="small" role="status"></p>
 <label id="pacel">Pace</label><div class="row" id="paces" role="group" aria-labelledby="pacel"></div>
 <label for="narr">Narrator</label><select id="narr"><option value="">No voice</option><optgroup label="English voices"><option value="af_heart">Heart, American woman</option><option value="am_michael">Michael, American man</option><option value="bf_emma">Emma, British woman</option><option value="bm_george">George, British man</option></optgroup><option value="own">My own recording</option></select>
 <div id="ownrow" class="row" hidden style="margin-top:8px"><button id="mic">Record</button><label class="btn" for="ownfile">Choose a file</label><input id="ownfile" class="file" type="file" accept="audio/*"></div>
@@ -94,7 +103,7 @@ We close when the shelf is empty</textarea>
 
 <section id="how" class="band paper"><div class="in"><h2>Four looks for the same words</h2><p>These frames use your script. Choose one to open it in the studio.</p><div id="strip"></div></div></section>
 
-<section id="plan" class="band paper" style="padding-top:0"><div class="in"><h2>Plan a week of clips</h2><p>Add the clip in your studio to a day, and open it again when you want to change or save it. Drumlight does not post for you. The plan stays in this browser.</p><div id="offer" class="row" hidden style="margin-top:16px"><b id="offered" style="font-weight:600"></b><button id="take" class="fill">Add them</button><button id="leave">No thanks</button></div><div id="week"></div><p class="small" id="said" role="status"></p></div></section>
+<section id="plan" class="band paper" style="padding-top:0"><div class="in"><h2>Plan a week of clips</h2><p>Add the clip in your studio to a day, and open it again when you want to change or save it. Drumlight does not post for you. The plan stays in this browser, without your pictures and sound files.</p><div id="offer" class="row" hidden style="margin-top:16px"><b id="offered" style="font-weight:600"></b><button id="take" class="fill">Add them</button><button id="leave">No thanks</button></div><div id="week"></div><p class="small" id="said" role="status"></p></div></section>
 
 <section id="free" class="band"><div class="in"><h2>Free for people, one cent for bots</h2><div class="plans">
 <div><h3>GitHub sponsors</h3><p>Anyone can sponsor the person who makes Drumlight. Sponsoring adds no features, since every look and every save is already free.</p><p><a class="btn fill" href="https://github.com/sponsors/IacobVali">Sponsor on GitHub</a></p></div>
@@ -105,6 +114,7 @@ We close when the shelf is empty</textarea>
 <details><summary>Can Claude write the scripts?</summary><p>Yes, with the free Drumlight skill, on the Claude plan you already have. It asks about your business, writes the clips and gives you links that open them here. To add it to Claude Code, run:</p><pre><code>claude plugin install drumlight --marketplace IacobVali/drumlight</code></pre></details>
 <details><summary>Where do my words go?</summary><p>Nowhere. The clip is drawn, spoken and saved on your device, and the week plan is kept in your browser. Picking a voice downloads it to your device, and your script never leaves it.</p></details>
 <details><summary>Can the narrator speak other languages?</summary><p>The built-in voices speak English. For any other language, record yourself or choose an audio file, and the scenes stretch to fit it.</p></details>
+<details><summary>Is there a watermark?</summary><p>No. Nothing about Drumlight appears in your video or its file name. Your logo is there only if you add it.</p></details>
 <details><summary>What file do I get?</summary><p>A 1080 by 1920 MP4 with sound, and a PNG cover if you want one.</p></details></div></div></section>
 </main>
 <footer class="band ink" style="padding-block:32px"><div class="in"><span class="logo">Drumlight</span><nav aria-label="Footer"><a href="#studio">Studio</a><a href="https://github.com/sponsors/IacobVali">Sponsor</a><a href="/llms.txt">For bots</a></nav></div></footer>
@@ -145,27 +155,50 @@ dc.onpointerup=dc.onpointercancel=()=>drag=null;
 /* Studio */
 const cv=$('clip'),c=cv.getContext('2d'),AC=self.AudioContext,disp='Caprasimo,Georgia,serif',sans='Figtree,system-ui,sans-serif';
 const ease=x=>1-(1-Math.min(1,Math.max(0,x)))**3;
-const wrap=(s,font,size,max)=>{for(;;size-=4){c.font=font.replace('#',size);const out=[];let l='';for(const w of s.split(/\s+/)){const n=l?l+' '+w:w;if(l&&c.measureText(n).width>max){out.push(l);l=w}else l=n}out.push(l);
- if(size<=26||(out.length*size*1.12<520&&out.every(x=>c.measureText(x).width<=max)))return{out,size}}};
-const words=(s,font,size,x,y,max,fn)=>{const{out,size:z}=wrap(s,font,size,max),h=z*1.12;let k=0,Y=y-(out.length-1)*h/2;c.textBaseline='middle';c.textAlign='left';
+const wrap=(s,font,size,max,high=520)=>{for(;;size-=4){c.font=font.replace('#',size);const out=[];let l='';for(const w of s.split(/\s+/)){const n=l?l+' '+w:w;if(l&&c.measureText(n).width>max){out.push(l);l=w}else l=n}out.push(l);
+ if(size<=26||(out.length*size*1.12<=high&&out.every(x=>c.measureText(x).width<=max)))return{out,size}}};
+const words=(s,font,size,x,y,max,fn,high)=>{const{out,size:z}=wrap(s,font,size,max,high),h=z*1.12;let k=0,Y=y-(out.length-1)*h/2;c.textBaseline='middle';c.textAlign='left';
  for(const l of out){let X=x;for(const w of l.split(' ')){c.save();fn(w,X,Y,k++,z);c.restore();c.font=font.replace('#',z);X+=c.measureText(w+' ').width}Y+=h}};
 c.scale(2,2); // the looks are drawn on 540 by 960, the video is twice that
+const blend=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+/* A look is a background and a way for words to arrive. tint() gives its colours, or the visitor's own. */
 const LOOKS={
- Lantern(s,i,t,p){const g=c.createLinearGradient(0,0,0,960);g.addColorStop(0,'#221a45');g.addColorStop(1,'#6a2a5c');c.fillStyle=g;c.fillRect(0,0,540,960);
-  const x=270+Math.sin(i*2+p)*130,y=230+Math.cos(i+p*2)*30;c.fillStyle='#f6b930';c.beginPath();c.arc(x,y,90*ease(t*2),0,TAU);c.fill();c.fillStyle='#ffe39a';c.beginPath();c.arc(x-18,y-18,48*ease(t*2),0,TAU);c.fill();
-  c.fillStyle='#160f33';c.beginPath();c.moveTo(0,960);for(let k=0;k<=540;k+=30)c.lineTo(k,835+Math.sin(k/85+i*2+p)*32);c.lineTo(540,960);c.fill();
-  words(s,`#px ${disp}`,74,50,560,440,(w,X,Y,k)=>{const e=ease((t-k*.1)*2.5);c.globalAlpha=e;c.fillStyle='#fffaf0';c.fillText(w,X,Y+(1-e)*40)})},
- Cutouts(s,i,t,p){const C=[['#a9d8e8','#d5342b','#f6b930'],['#f6b930','#221a45','#d5342b'],['#d5342b','#f6b930','#a9d8e8']][i%3];c.fillStyle=C[0];c.fillRect(0,0,540,960);const e=ease(t*2);
-  c.save();c.translate(410,170);c.rotate(p*.7+i);c.scale(e,e);c.fillStyle=C[1];c.beginPath();for(let k=0;k<20;k++){const r=k%2?95:155,a=k*TAU/20;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.fill();c.restore();
-  c.fillStyle=C[2];c.beginPath();c.ellipse(120,960+(1-e)*250,270,170,.2,0,TAU);c.fill();
-  words(s,`#px ${disp}`,72,60,535,410,(w,X,Y,k,z)=>{const q=ease((t-k*.09)*3);if(q<=0)return;const W=c.measureText(w).width;c.translate(X+W/2,Y);c.rotate((k%2?.03:-.03)+(1-q)*.4);c.scale(q,q);c.fillStyle='#fffaf0';c.fillRect(-W/2-9,-z*.54,W+18,z*1.06);c.fillStyle='#221a45';c.fillText(w,-W/2,0)})},
- Ledger(s,i,t,p,n){c.fillStyle='#fffaf0';c.fillRect(0,0,540,960);c.fillStyle='#a9d8e8';for(let y=70;y<960;y+=56)c.fillRect(0,y,540,2);c.fillStyle='#d5342b';c.fillRect(56,0,3,960);
-  c.font=`600 150px ${sans}`;c.textAlign='left';c.textBaseline='middle';c.fillText(i+1,82,190);c.font=`600 30px ${sans}`;c.fillStyle='#221a45';c.fillText('of '+n,185,235);
-  words(s,`600 #px ${sans}`,66,84,540,410,(w,X,Y,k,z)=>{const W=c.measureText(w).width,e=ease((t-k*.12)*4);c.fillStyle='#f6b930';c.fillRect(X-4,Y+z*.12,(W+8)*e,z*.36);c.globalAlpha=e;c.fillStyle='#221a45';c.fillText(w,X,Y)})},
- Marquee(s,i,t,p){c.fillStyle='#a3222a';c.fillRect(0,0,540,960);c.fillStyle='#d5342b';for(let k=-1;k<7;k+=2)c.fillRect(k*90+((p*60)%180),0,90,960);
-  c.fillStyle='#221a45';c.beginPath();c.roundRect(34,230,472,500,30);c.fill();const on=Math.floor(p*5);let q=0;const dot=(x,y)=>{c.fillStyle=(q+++on)%3?'#7d5a2a':'#ffe39a';c.beginPath();c.arc(x,y,8,0,TAU);c.fill()};
-  for(let k=0;k<11;k++)dot(60+k*42,254);for(let k=1;k<11;k++)dot(480,254+k*45);for(let k=1;k<11;k++)dot(480-k*42,704);for(let k=1;k<10;k++)dot(60,704-k*45);
-  words(s,`#px ${disp}`,66,92,480,356,(w,X,Y,k)=>{if(t>k*.13){c.fillStyle='#f6b930';c.fillText(w,X,Y)}})}};
+ Lantern:{font:`#px ${disp}`,size:74,x:50,y:560,max:440,
+  tint:b=>b?{...b,mark:b.acc,low:blend(b.bg,b.acc,.3),glow:blend(b.acc,'#ffffff',.5),hill:blend(b.bg,'#000000',.35)}:{bg:'#221a45',txt:'#fffaf0',mark:'#f6b930',low:'#6a2a5c',glow:'#ffe39a',hill:'#160f33'},
+  back(i,t,p,P){const g=c.createLinearGradient(0,0,0,960);g.addColorStop(0,P.bg);g.addColorStop(1,P.low);c.fillStyle=g;c.fillRect(0,0,540,960);
+   const x=270+Math.sin(i*2+p)*130,y=230+Math.cos(i+p*2)*30;c.fillStyle=P.mark;c.beginPath();c.arc(x,y,90*ease(t*2),0,TAU);c.fill();c.fillStyle=P.glow;c.beginPath();c.arc(x-18,y-18,48*ease(t*2),0,TAU);c.fill();
+   c.fillStyle=P.hill;c.beginPath();c.moveTo(0,960);for(let k=0;k<=540;k+=30)c.lineTo(k,835+Math.sin(k/85+i*2+p)*32);c.lineTo(540,960);c.fill()},
+  word(w,X,Y,k,z,t,P){const e=ease((t-k*.1)*2.5);c.globalAlpha=e;c.fillStyle=P.txt;c.fillText(w,X,Y+(1-e)*40)}},
+ Cutouts:{font:`#px ${disp}`,size:72,x:60,y:535,max:410,
+  tint:b=>b?{...b,mark:b.acc,sets:[[b.bg,b.acc,blend(b.bg,b.acc,.5)]],tag:b.txt,ink:b.bg}:{bg:'#221a45',mark:'#221a45',sets:[['#a9d8e8','#d5342b','#f6b930'],['#f6b930','#221a45','#d5342b'],['#d5342b','#f6b930','#a9d8e8']],tag:'#fffaf0',ink:'#221a45'},
+  back(i,t,p,P){const C=P.sets[i%P.sets.length];c.fillStyle=C[0];c.fillRect(0,0,540,960);const e=ease(t*2);
+   c.save();c.translate(410,170);c.rotate(p*.7+i);c.scale(e,e);c.fillStyle=C[1];c.beginPath();for(let k=0;k<20;k++){const r=k%2?95:155,a=k*TAU/20;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.fill();c.restore();
+   c.fillStyle=C[2];c.beginPath();c.ellipse(120,960+(1-e)*250,270,170,.2,0,TAU);c.fill()},
+  word(w,X,Y,k,z,t,P){const q=ease((t-k*.09)*3);if(q<=0)return;const W=c.measureText(w).width;c.translate(X+W/2,Y);c.rotate((k%2?.03:-.03)+(1-q)*.4);c.scale(q,q);c.fillStyle=P.tag;c.fillRect(-W/2-9,-z*.54,W+18,z*1.06);c.fillStyle=P.ink;c.fillText(w,-W/2,0)}},
+ Ledger:{font:`600 #px ${sans}`,size:66,x:84,y:540,max:410,
+  tint:b=>b?{...b,mark:b.acc,rule:blend(b.bg,b.txt,.2),pen:blend(b.acc,b.bg,.45)}:{bg:'#fffaf0',txt:'#221a45',mark:'#d5342b',rule:'#a9d8e8',pen:'#f6b930'},
+  back(i,t,p,P){c.fillStyle=P.bg;c.fillRect(0,0,540,960);c.fillStyle=P.rule;for(let y=70;y<960;y+=56)c.fillRect(0,y,540,2);c.fillStyle=P.mark;c.fillRect(56,0,3,960)},
+  word(w,X,Y,k,z,t,P){const W=c.measureText(w).width,e=ease((t-k*.12)*4);c.fillStyle=P.pen;c.fillRect(X-4,Y+z*.12,(W+8)*e,z*.36);c.globalAlpha=e;c.fillStyle=P.txt;c.fillText(w,X,Y)}},
+ Marquee:{font:`#px ${disp}`,size:66,x:92,y:480,max:356,
+  tint:b=>b?{...b,mark:b.acc,wall:blend(b.acc,'#000000',.25),band:b.acc,lit:blend(b.acc,'#ffffff',.6),dim:blend(b.acc,b.bg,.6)}:{bg:'#221a45',txt:'#f6b930',mark:'#d5342b',wall:'#a3222a',band:'#d5342b',lit:'#ffe39a',dim:'#7d5a2a'},
+  back(i,t,p,P){c.fillStyle=P.wall;c.fillRect(0,0,540,960);c.fillStyle=P.band;for(let k=-1;k<7;k+=2)c.fillRect(k*90+((p*60)%180),0,90,960);
+   c.fillStyle=P.bg;c.beginPath();c.roundRect(34,230,472,500,30);c.fill();const on=Math.floor(p*5);let q=0;const dot=(x,y)=>{c.fillStyle=(q+++on)%3?P.dim:P.lit;c.beginPath();c.arc(x,y,8,0,TAU);c.fill()};
+   for(let k=0;k<11;k++)dot(60+k*42,254);for(let k=1;k<11;k++)dot(480,254+k*45);for(let k=1;k<11;k++)dot(480-k*42,704);for(let k=1;k<10;k++)dot(60,704-k*45)},
+  word(w,X,Y,k,z,t,P){if(t>k*.13){c.fillStyle=P.txt;c.fillText(w,X,Y)}}}};
+
+/* Each scene can have its own style and picture. Nothing else is ever drawn on a clip: no mark, no bar, no counter. */
+const KINDS={'':'Words',big:'Big first word',list:'List',split:'Before and after'};let kinds=[],pics=[],mine=null,logo=null;
+const draw=(name,s,i,t,p,dur)=>{const L=LOOKS[name],P=L.tint(mine),pic=pics[i],y=pic?620:L.y;let kind=kinds[i]??'';
+ if(pic){const z=Math.max(540/pic.width,960/pic.height)*(1.02+.07*Math.min(1,t/dur)),w=pic.width*z,h=pic.height*z;c.drawImage(pic,270-w/2,480-h/2,w,h);
+  const g=c.createLinearGradient(0,260,0,720);g.addColorStop(0,P.bg+'00');g.addColorStop(1,P.bg+'d9');c.fillStyle=g;c.fillRect(0,260,540,700)}else L.back(i,t,p,P);
+ const say=(s,size,y,at=0,high=520,by=0)=>words(s,L.font,size,L.x+by,y,L.max-by,(w,X,Y,k,z)=>L.word(w,X,Y,k,z,t-at,P),high);
+ const items=(kind==='split'&&s.includes('/')?s.split('/'):s.split(/[,/]/)).map(x=>x.trim()).filter(Boolean);if(items.length<2&&kind!=='big')kind='';
+ if(kind==='big'){const[a,...r]=s.split(/\s+/);say(a,200,r.length?y-85:y,0,230);if(r.length)say(r.join(' '),52,y+100,.35,180)}
+ else if(kind==='list'){const n=items.length,h=Math.min(100,430/n),z=Math.min(...items.map(q=>wrap(q,L.font,50,L.max-36,h*.95).size));
+  items.forEach((q,k)=>{const Y=y+(k-(n-1)/2)*h,at=k*Math.min(.5,dur*.6/n);c.fillStyle=name==='Cutouts'&&pic?P.tag:P.mark;c.beginPath();c.arc(L.x+9,Y,9*ease((t-at)*4),0,TAU);c.fill();say(q,z,Y,at,h*.95,36)})}
+ else if(kind==='split'){const at=dur*.4,e=ease((t-at+.2)*4);say(items[0],60,y-115,0,165);c.fillStyle=name==='Cutouts'&&pic?P.tag:P.mark;c.beginPath();c.moveTo(270-34*e,y-14*e);c.lineTo(270+34*e,y-14*e);c.lineTo(270,y+18*e);c.fill();say(items.slice(1).join(', '),60,y+115,at,165)}
+ else{const m=name==='Ledger'&&!pic&&s.match(/^(\d{1,2})[.)]\s+(.+)/);if(m){c.font=`600 150px ${sans}`;c.textAlign='left';c.textBaseline='middle';c.fillStyle=P.mark;c.fillText(m[1],82,190)}say(m?m[2]:s,L.size,y)}
+ if(logo){const z=Math.min(150/logo.width,90/logo.height),w=logo.width*z;c.drawImage(logo,name==='Ledger'?500-w:40,112,w,logo.height*z)}};
 const PACE={Calm:3.2,Steady:2.4,Quick:1.7};let look='Lantern',pace='Steady',pos=0,playing=!still,rec=null;
 const lines=()=>{const l=$('script').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);return l.length?l:['Your first line']};
 /* A scene lasts as long as the pace says, or longer if its line takes longer to say */
@@ -173,8 +206,7 @@ const spoken=new Map(),said=l=>spoken.get(narr+'|'+l);let narr='',music='',ownVo
 const cuts=()=>{const l=lines();if(narr==='own'&&ownVoice){const w=l.map(x=>x.length+8),all=w.reduce((a,b)=>a+b);return w.map(x=>x/all*(ownVoice.duration+.4))}
  return l.map(x=>Math.max(PACE[pace],(said(x)?.duration??0)+.45))};
 const total=()=>cuts().reduce((a,b)=>a+b);
-const frame=()=>{const l=lines(),d=cuts();let i=0,from=0;while(i<l.length-1&&pos>=from+d[i])from+=d[i++];LOOKS[look](l[i],i,pos-from,pos,l.length);
- const dark=look==='Ledger'||look==='Cutouts';c.fillStyle=dark?'#221a4540':'#ffffff55';c.fillRect(30,30,480,6);c.fillStyle=dark?'#221a45':'#fff';c.fillRect(30,30,480*Math.min(1,pos/total()),6);$('seek').value=pos/total()*1000};
+const frame=()=>{const l=lines(),d=cuts();let i=0,from=0;while(i<l.length-1&&pos>=from+d[i])from+=d[i++];draw(look,l[i],i,pos-from,pos,d[i]);$('seek').value=pos/total()*1000};
 const setPlay=v=>{playing=v;$('play').textContent=v?'Pause':'Play';hush();if(v)hear()};
 const note=()=>{pos=Math.min(pos,total()-.01);$('info').textContent=`${lines().length} ${lines().length===1?'scene':'scenes'}, ${total().toFixed(1)} seconds, vertical 9:16`;if(!capped)$('caption').value=lines().join('\n');mixed=null;if(playing){hush();hear()}frame();strip()};
 
@@ -193,12 +225,12 @@ const mix=async()=>{if(mixed)return mixed;const l=lines(),d=cuts(),len=total(),v
 const hear=async()=>{if(!ac||rec)return;const mine=turn,b=await mix().catch(()=>null);if(!b||mine!==turn||!playing)return;node=ac.createBufferSource();node.buffer=b;node.connect(ac.destination);node.start(0,Math.min(pos,b.duration))};
 let speaker=null,asks=new Map(),askId=0;
 const speak=(text,name)=>new Promise((ok,no)=>{if(!speaker){speaker=new Worker('/voice.js',{type:'module'});
-  speaker.onmessage=({data:m})=>{if(m.loaded){$('sound').textContent=`Getting the voice, ${Math.round(m.loaded/1e6)} of about 92 MB`;return}const a=asks.get(m.id);asks.delete(m.id);if(!a)return;if(m.error)a.no(Error(m.error));else{const b=new AudioBuffer({length:m.audio.length,sampleRate:m.rate,numberOfChannels:1});b.copyToChannel(m.audio,0);a.ok(b)}};
+  speaker.onmessage=({data:m})=>{if(m.loaded){const mb=Math.round(m.loaded/1e6);$('sound').textContent=mb<92?`Getting the voice, ${mb} of about 92 MB`:'Starting the voice. The first time this can take a minute.';return}const a=asks.get(m.id);asks.delete(m.id);if(!a)return;if(m.error)a.no(Error(m.error));else{const b=new AudioBuffer({length:m.audio.length,sampleRate:m.rate,numberOfChannels:1});b.copyToChannel(m.audio,0);a.ok(b)}};
   speaker.onerror=()=>{speaker=null;asks.forEach(a=>a.no(Error('The voice could not start')));asks.clear()}}
  const id=++askId;asks.set(id,{ok,no});speaker.postMessage({id,text,name})});
 let job=0,wait;const voiced=()=>!narr||narr==='own'||lines().every(said);
 const narrate=async()=>{const mine=++job;if(!narr||narr==='own')return true;const who=narr,todo=[...new Set(lines())].filter(l=>!spoken.has(who+'|'+l));
- try{for(let i=0;i<todo.length;i++){$('sound').textContent=`Reading line ${i+1} of ${todo.length}`;const b=await speak(todo[i],who);spoken.set(who+'|'+todo[i],b);if(mine!==job)return false}}
+ try{for(let i=0;i<todo.length;i++){$('sound').textContent=`Reading line ${i+1} of ${todo.length}`;const b=await speak(todo[i].replace(/\s*\/\s*/g,', '),who);spoken.set(who+'|'+todo[i],b);if(mine!==job)return false}}
  catch(e){if(mine===job)$('sound').textContent='The voice did not load. Check your connection and pick it again.';return false}
  if(todo.length){pos=0;note()}$('sound').textContent='Voice ready. Press Play to hear it.';return true};
 const decode=async f=>{try{return await wake().decodeAudioData(await f.arrayBuffer())}catch{$('sound').textContent='This browser cannot read that audio file';return null}};
@@ -208,13 +240,13 @@ const pick=(id,o,get,set)=>{const el=$(id),dr=()=>el.innerHTML=Object.keys(o).ma
 
 /* The four looks, drawn with the visitor's own words */
 $('strip').innerHTML=Object.keys(LOOKS).map(k=>`<button data-k="${k}"><canvas width="270" height="480" aria-hidden="true"></canvas><span>${k}</span></button>`).join('');
-const strip=()=>{const l=lines();[...$('strip').children].forEach((b,n)=>{const i=n%l.length;LOOKS[b.dataset.k](l[i],i,1.6,1.6,l.length);b.firstChild.getContext('2d').drawImage(cv,0,0,270,480)});frame()};
+const strip=()=>{const l=lines();[...$('strip').children].forEach((b,n)=>{const i=n%l.length;draw(b.dataset.k,l[i],i,1.6,1.6,2.4);b.firstChild.getContext('2d').drawImage(cv,0,0,270,480)});frame()};
 $('strip').onclick=e=>{const b=e.target.closest('button');if(b&&!rec){$('looks-'+b.dataset.k).click();$('studio').scrollIntoView()}};
 
 /* Clips from the planner or from a link. Links can come from anyone, so everything in them is checked. */
 const has=(id,v)=>[...$(id).options].some(o=>o.value===v),text=(v,n)=>typeof v==='string'&&v.length<=n;
-const sound=x=>x&&typeof x==='object'&&text(x.script,700)&&x.script.trim()&&Object.hasOwn(LOOKS,x.look)&&Object.hasOwn(PACE,x.pace)?{script:x.script,look:x.look,pace:x.pace,narr:has('narr',x.narr)?x.narr:'',music:has('music',x.music)?x.music:'',...(text(x.caption,2200)&&x.caption?{caption:x.caption}:{})}:null;
-const open=w=>{if(rec)return;job++;clearTimeout(wait);$('script').value=w.script;$('narr').value=narr=w.narr;$('music').value=music=w.music;$('ownrow').hidden=narr!=='own';$('musicrow').hidden=music!=='own';capped=!!w.caption;if(capped)$('caption').value=w.caption;
+const sound=x=>x&&typeof x==='object'&&text(x.script,700)&&x.script.trim()&&Object.hasOwn(LOOKS,x.look)&&Object.hasOwn(PACE,x.pace)?{script:x.script,look:x.look,pace:x.pace,narr:has('narr',x.narr)?x.narr:'',music:has('music',x.music)?x.music:'',scenes:Array.isArray(x.scenes)?x.scenes.slice(0,10).map(k=>typeof k==='string'&&Object.hasOwn(KINDS,k)?k:''):[],...(text(x.caption,2200)&&x.caption?{caption:x.caption}:{})}:null;
+const open=w=>{if(rec)return;job++;clearTimeout(wait);$('script').value=w.script;kinds=[...w.scenes];pics=[];rows();$('narr').value=narr=w.narr;$('music').value=music=w.music;$('ownrow').hidden=narr!=='own';$('musicrow').hidden=music!=='own';capped=!!w.caption;if(capped)$('caption').value=w.caption;
  $('looks-'+w.look).click();$('paces-'+w.pace).click();pos=still?1.5:0;$('sound').textContent=narr==='own'&&!ownVoice?'Record yourself reading the lines, or choose a file':narr&&narr!=='own'&&!voiced()?'Press Play to get the voice. The first time it is a 92 MB download.':'';note()};
 
 /* Planner, kept in this browser */
@@ -225,10 +257,33 @@ const days=()=>$('week').replaceChildren(...DAYS.map((n,i)=>{const o=document.cr
  const put=(v,say)=>{week[i]=v;let kept=true;try{localStorage.setItem('drumlight-week',JSON.stringify(week))}catch{kept=false}days();$('said').textContent=say+(kept?'':'. This browser will not keep the plan after you close the page');$('week').children[i].querySelector('button').focus()};
  if(w){o.className='on';y.textContent=w.script.trim().split('\n')[0];
   add('Open',()=>{open(w);$('studio').scrollIntoView()});add('Clear',()=>put(null,n+' is empty'))}
- else add('Add clip',()=>put({script:lines().join('\n'),look,pace,narr,music,...(capped?{caption:$('caption').value}:{})},'Clip added to '+n));return o}));
+ else add('Add clip',()=>put({script:lines().join('\n'),look,pace,narr,music,scenes:lines().map((_,i)=>kinds[i]??''),...(capped?{caption:$('caption').value}:{})},'Clip added to '+n));return o}));
+
+/* Styles and pictures stay with their lines when lines are added or taken out above them */
+let before=[];const follow=()=>{const o=before,n=lines();let a=0,b=0;while(a<o.length&&a<n.length&&o[a]===n[a])a++;while(b<o.length-a&&b<n.length-a&&o.at(-1-b)===n.at(-1-b))b++;
+ const move=x=>{const f=Array.from(o,(_,i)=>x[i]);return n.map((l,i)=>i<a?f[i]:i>=n.length-b?f[o.length-n.length+i]:o.includes(l)?f[o.indexOf(l)]:o.length===n.length&&!n.includes(o[i])?f[i]:undefined)};kinds=move(kinds);pics=move(pics);rows()};
+const shot=async(f,w,h,cover)=>{const m=new Image(),u=URL.createObjectURL(f);try{m.src=u;await m.decode();const z=Math.min(1,Math[cover?'max':'min'](w/m.naturalWidth,h/m.naturalHeight)),k=document.createElement('canvas');k.width=Math.max(1,Math.round(m.naturalWidth*z));k.height=Math.max(1,Math.round(m.naturalHeight*z));k.getContext('2d').drawImage(m,0,0,k.width,k.height);return k}finally{URL.revokeObjectURL(u)}};
+const HINT={list:'Put commas between the things in the list',split:'Put a / between before and after'};
+const rows=()=>{before=lines();$('scenes').replaceChildren(...before.map((l,i)=>{const o=document.createElement('div'),x=document.createElement('span'),k=document.createElement('select'),b=document.createElement('button'),f=document.createElement('input');x.textContent=l;
+ k.setAttribute('aria-label','Style of scene '+(i+1));k.append(...Object.entries(KINDS).map(([v,t])=>new Option(t,v)));k.value=kinds[i]??'';k.onchange=()=>{kinds[i]=k.value;$('looked').textContent=k.value in HINT&&!/[,/]/.test(l)?HINT[k.value]:'';show(i)};
+ f.type='file';f.accept='image/*';f.hidden=true;const say=()=>{b.textContent=pics[i]?'Remove picture':'Add picture';b.setAttribute('aria-label',`${b.textContent}, scene ${i+1}`)};say();
+ b.onclick=()=>{if(pics[i]){pics[i]=undefined;say();show(i)}else f.click()};f.onchange=async()=>{const g=f.files[0];f.value='';if(!g)return;try{pics[i]=await shot(g,1180,2100,true);$('looked').textContent='';say();show(i)}catch{$('looked').textContent='This browser cannot read that picture'}};
+ o.append(x,k,b,f);return o}))};
+const show=i=>{setPlay(false);const d=cuts();pos=d.slice(0,i).reduce((a,b)=>a+b,0)+Math.min(d[i]-.05,2);note()};
+
+/* The visitor's own colours and logo, kept in this browser */
+const HEX=/^#[0-9a-f]{6}$/i,keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{$('looked').textContent='Used now, but this browser will not remember it'}};
+const light=h=>{const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const tint=()=>{const on=$('cols').value==='own',v={bg:$('cbg').value,acc:$('cacc').value,txt:$('ctxt').value};mine=on?v:null;$('colrow').hidden=!on;const[a,b]=[light(v.bg),light(v.txt)].sort((x,y)=>y-x);$('looked').textContent=on&&(a+.05)/(b+.05)<3?'The words are hard to read on that background':''};
+$('cols').onchange=$('cbg').oninput=$('cacc').oninput=$('ctxt').oninput=()=>{tint();keep('drumlight-colours',JSON.stringify({on:!!mine,bg:$('cbg').value,acc:$('cacc').value,txt:$('ctxt').value}));note()};
+const badge=v=>{logo=v;$('nologo').hidden=!v;$('logol').textContent=v?'Change logo':'Add logo'};
+$('logofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const k=await shot(f,450,270);badge(k);$('looked').textContent='';keep('drumlight-logo',k.toDataURL());note()}catch{$('looked').textContent='This browser cannot read that picture'}};
+$('nologo').onclick=()=>{badge(null);keep('drumlight-logo',null);$('logofile').focus();note()};
+try{const v=JSON.parse(localStorage.getItem('drumlight-colours'));if(v&&[v.bg,v.acc,v.txt].every(x=>HEX.test(x))){$('cbg').value=v.bg;$('cacc').value=v.acc;$('ctxt').value=v.txt;$('cols').value=v.on?'own':'';tint()}
+ const u=localStorage.getItem('drumlight-logo');if(u?.startsWith('data:image/png')){const m=new Image();m.src=u;m.decode().then(()=>{badge(m);note()},()=>{})}}catch{}
 
 pick('looks',LOOKS,()=>look,v=>look=v);pick('paces',PACE,()=>pace,v=>pace=v);
-$('script').oninput=()=>{note();clearTimeout(wait);if(narr&&narr!=='own')wait=setTimeout(narrate,1200)};
+$('script').oninput=()=>{follow();note();clearTimeout(wait);if(narr&&narr!=='own')wait=setTimeout(narrate,1200)};
 $('play').onclick=async()=>{wake();if(playing)return setPlay(false);if(!voiced()){$('play').disabled=true;await narrate();$('play').disabled=!!rec}if(rec)return;if(pos>=total()-.05)pos=0;setPlay(true)};
 $('narr').onchange=e=>{wake();narr=e.target.value;$('ownrow').hidden=narr!=='own';$('sound').textContent=narr==='own'&&!ownVoice?'Record yourself reading the lines, or choose a file':'';note();narrate()};
 $('music').onchange=e=>{wake();music=e.target.value;$('musicrow').hidden=music!=='own';note()};
@@ -241,8 +296,9 @@ $('caption').oninput=()=>{capped=$('caption').value!==''};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('caption').value);$('copy').textContent='Copied'}catch{$('caption').select();$('copy').textContent='Press Ctrl+C'}setTimeout(()=>$('copy').textContent='Copy caption',2000)};
 $('seek').oninput=e=>{setPlay(false);pos=e.target.value/1000*(total()-.01);frame()};
 /* Saving needs a page opened directly: embedded frames block downloads */
+const named=()=>lines()[0].replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,40).trim()||'clip';
 const give=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
-const lock=v=>['script','seek','play','save','cover','narr','music','mic','ownfile','musicfile'].forEach(i=>$(i).disabled=v);
+const lock=v=>['script','seek','play','save','cover','narr','music','mic','ownfile','musicfile'].map($).concat(...document.querySelectorAll('#scenes button,#scenes input,#scenes select,#brand button,#brand input,#brand select')).forEach(x=>x.disabled=v);
 const film=async()=>{const M=await import('https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs');
  const video=await M.getFirstEncodableVideoCodec(['avc','hevc','vp9','av1'],{width:1080,height:1920,bitrate:8e6});if(!video)throw Error('This browser cannot make videos. Try the newest Chrome, Edge, Brave or Safari.');
  const b=await mix(),audio=b&&await M.getFirstEncodableAudioCodec(['aac','opus'],{numberOfChannels:2,sampleRate:48000,bitrate:16e4});if(b&&!audio)throw Error('This browser cannot save sound. Try the newest Chrome, Edge, Brave or Safari.');
@@ -250,11 +306,14 @@ const film=async()=>{const M=await import('https://cdn.jsdelivr.net/npm/mediabun
  let a;if(b){a=new M.AudioBufferSource({codec:audio,bitrate:16e4});out.addAudioTrack(a)}
  await out.start();if(a){await a.add(b);a.close()}
  for(let i=0;i<n;i++){pos=i/30;frame();await v.add(i/30,1/30);if(i%15===0){$('saved').textContent=`Saving, ${Math.round(i/n*100)}%`;await new Promise(r=>setTimeout(r))}}
- v.close();await out.finalize();give(new Blob([out.target.buffer],{type:'video/mp4'}),'drumlight.mp4');
+ v.close();await out.finalize();const file=new Uint8Array(out.target.buffer),tag=new TextEncoder().encode('Mediabunny');
+ // The library signs the file's hidden details. Blank that, at the same length so nothing moves.
+ for(let i=file.indexOf(77);i>=0;i=file.indexOf(77,i+1))if(tag.every((x,k)=>file[i+k]===x))for(let k=i;file[k]>32&&file[k]<127||file[k]===32;k++)file[k]=32;
+ give(new Blob([file],{type:'video/mp4'}),named()+'.mp4');
  return video==='avc'&&(!b||audio==='aac')?'Saved':'Saved, but this browser used a format Instagram may refuse. Chrome, Edge, Brave and Safari on Windows or Mac work best.'};
 if(self===top){$('save').hidden=$('cover').hidden=false;
  $('save').onclick=async()=>{if(rec)return;setPlay(false);rec=true;lock(true);$('saved').textContent='Getting ready';try{clearTimeout(wait);if(!await narrate())throw Error('The voice is not ready, so nothing was saved');$('saved').textContent=await film()}catch(e){$('saved').textContent=e.message||'The video could not be saved'}finally{rec=null;lock(false);pos=0;frame()}};
- $('cover').onclick=()=>{const l=lines();LOOKS[look](l[0],0,2,2,l.length);cv.toBlob(b=>{give(b,'drumlight-cover.png');$('saved').textContent='Cover saved'});frame()}}
+ $('cover').onclick=()=>{const l=lines();draw(look,l[0],0,2.4,2.4,2.4);cv.toBlob(b=>{give(b,named()+' cover.png');$('saved').textContent='Cover saved'});frame()}}
 let last=0;const tick=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;
  if(!still&&drag===null){if(Math.abs(vel)>.01){vel*=Math.exp(-dt*.35);ang+=vel*dt;drum()}}
  if(playing){pos+=dt;if(pos>=total()){pos=0;hush();hear()}frame()}
@@ -267,7 +326,7 @@ const arrive=()=>{const m=location.hash.match(/^#(clip|week)=(.+)$/s);if(!m)retu
  $('take').onclick=()=>{plan.forEach(([d,w])=>week[d]=w);let kept=true;try{localStorage.setItem('drumlight-week',JSON.stringify(week))}catch{kept=false}days();$('offer').hidden=true;$('said').textContent='Clips added. Press Open on a day to watch one'+(kept?'':'. This browser will not keep the plan after you close the page')};$('leave').onclick=()=>{$('offer').hidden=true}};
 addEventListener('hashchange',arrive);
 if(still){pos=1.5;setPlay(false)}
-const ro=new ResizeObserver(drum);ro.observe(dc);days();note();arrive();
+const ro=new ResizeObserver(drum);ro.observe(dc);days();rows();note();arrive();
 document.fonts?.load('40px Caprasimo').then(note);requestAnimationFrame(tick);
 }
 </script>

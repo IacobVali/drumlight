@@ -16,7 +16,7 @@ const python = spawnSync("python3", ["--version"]).status === 0;
 const both = python ? [["node", "link.mjs"], ["python3", "link.py"]] : [["node", "link.mjs"]];
 const good = [
   { day: "Monday", script: "Pâine caldă la 7\n\n  50% off (today) 'only' & #1! 🥖 ", caption: "Hai!" },
-  { day: "Friday", script: "Two", look: "Ledger", narr: "af_heart", music: "soft", pace: "Quick" },
+  { day: "Friday", script: "Two", look: "Ledger", narr: "af_heart", music: "soft", pace: "Quick", scenes: ["big"] },
 ];
 
 test("links carry the clips whole, the same from Node and Python", () => {
@@ -30,7 +30,7 @@ test("links carry the clips whole, the same from Node and Python", () => {
   assert.deepEqual(JSON.parse(decodeURIComponent(clip.split("#clip=")[1])), {
     script: "Pâine caldă la 7\n50% off (today) 'only' & #1! 🥖", look: "Lantern", pace: "Steady", narr: "", music: "", caption: "Hai!",
   });
-  assert.deepEqual(JSON.parse(decodeURIComponent(week.split("#week=")[1])).map((c) => c.day), ["Monday", "Friday"]);
+  assert.deepEqual(JSON.parse(decodeURIComponent(week.split("#week=")[1])).map((c) => [c.day, c.scenes]), [["Monday", undefined], ["Friday", ["big"]]]);
 });
 
 test("mistakes are named and give no link", () => {
@@ -41,6 +41,10 @@ test("mistakes are named and give no link", () => {
       [[{ script: "a\n".repeat(11) }], /11 lines/],
       [[{ script: "🥖".repeat(351) }], /702 characters/],
       [[{ script: "a", look: "Neon" }], /look is one of/],
+      [[{ script: "a", scenes: ["", ""] }], /for each line/],
+      [[{ script: "a", scenes: ["huge"] }], /for each line/],
+      [[{ script: "a, ", scenes: ["list"] }], /needs commas/],
+      [[{ script: "a, b", scenes: ["split"] }], /needs a \//],
       [[{ script: "a", day: "Mon" }], /day is one of/],
       [[{ script: "a", day: "Monday" }, { script: "b", day: "Monday" }], /same day/],
     ]) {

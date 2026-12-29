@@ -9,6 +9,7 @@ const ONE_OF = {
   narr: ["", "af_heart", "am_michael", "bf_emma", "bm_george", "own"],
   music: ["", "soft", "bouncy", "own"],
 };
+const SCENES = ["", "big", "list", "split"];
 const USUAL = { look: "Lantern", pace: "Steady", narr: "", music: "", caption: "" };
 
 const stop = (why) => { console.error(why); process.exit(1); };
@@ -33,9 +34,18 @@ const ready = clips.map((given, i) => {
   for (const [field, values] of Object.entries(ONE_OF)) {
     if (!values.includes(clip[field])) say(`${field} is one of: ${values.map((v) => v || '""').join(", ")}.`);
   }
+  const scenes = clip.scenes ?? [];
+  if (!Array.isArray(scenes) || scenes.length > lines.length || !scenes.every((s) => SCENES.includes(s))) {
+    say('scenes has at most one of "", big, list, split for each line.');
+  } else {
+    scenes.forEach((s, n) => {
+      if (s === "list" && !/[^,/\s][^,/]*[,/]\s*[^,/\s]/.test(lines[n])) say(`line ${n + 1} is a list, so it needs commas.`);
+      if (s === "split" && !/[^/\s][^/]*\/\s*[^/\s]/.test(lines[n])) say(`line ${n + 1} is before and after, so it needs a / between them.`);
+    });
+  }
   if (clip.day !== undefined && !DAYS.includes(clip.day)) say(`day is one of: ${DAYS.join(", ")}.`);
   const { script, look, pace, narr, music, caption, day } = clip;
-  return { script, look, pace, narr, music, caption, ...(day ? { day } : {}) };
+  return { script, look, pace, narr, music, caption, ...(scenes.length ? { scenes } : {}), ...(day ? { day } : {}) };
 });
 const days = ready.map((c) => c.day).filter(Boolean);
 if (new Set(days).size !== days.length) wrong.push("Two clips have the same day. The planner holds one a day.");

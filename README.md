@@ -1,6 +1,8 @@
 # Drumlight
 
-Type up to ten lines, pick one of four looks, a narrator and music, and save a vertical MP4 with one scene per line. It also makes the cover and a starting caption.
+Type up to ten lines, pick one of four looks, a narrator and music, and save a vertical MP4 with one scene per line. It also makes the cover and a starting caption. Scenes can be a big number, a list, a before and after or your own picture, in your own colours and with your logo.
+
+The videos have no watermark, and nothing about Drumlight is in them.
 
 **Use it: https://drumlight.iacobvali.workers.dev**
 
